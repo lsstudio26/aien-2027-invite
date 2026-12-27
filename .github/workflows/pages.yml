@@ -1,0 +1,55 @@
+name: Deploy invite H5 to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  INDEX_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X3BFb3UHbo97x9xc5AkcI23znKx
+  OCEAN_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XsSFbT7kGo0Sqhx2Vs3crCiZnrh
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          mkdir -p assets/ocean
+          curl -fsSL --retry 3 --retry-delay 2 "$INDEX_SRC" -o index.html
+          curl -fsSL --retry 3 --retry-delay 2 "$OCEAN_SRC" -o assets/ocean/ocean.js
+          touch .nojekyll
+          echo "index.html $(stat -c%s index.html) bytes"
+          echo "ocean.js   $(stat -c%s assets/ocean/ocean.js) bytes"
+          test "$(stat -c%s index.html)" -ge 30000
+          test "$(stat -c%s assets/ocean/ocean.js)" -ge 30000
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
