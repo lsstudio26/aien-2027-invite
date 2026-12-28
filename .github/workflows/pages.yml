@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  INDEX_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X3BFb3UHbo97x9xc5AkcI23znKx
+  INDEX_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E4kQbizrOohlRbxNTopcYeiYnU4
   OCEAN_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XsSFbT7kGo0Sqhx2Vs3crCiZnrh
 
 jobs:
@@ -37,8 +37,6 @@ jobs:
           test "$(stat -c%s assets/ocean/ocean.js)" -ge 30000
 
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
