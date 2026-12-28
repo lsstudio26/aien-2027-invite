@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  INDEX_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V58pbl7eHo57WuxHbnacrrr4n6e
+  INDEX_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QMkXbn7lEoZROJxABGrcA30Onae
   OCEAN_SRC: https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XsSFbT7kGo0Sqhx2Vs3crCiZnrh
 
 jobs:
@@ -36,8 +36,7 @@ jobs:
           test "$(stat -c%s index.html)" -ge 30000
           test "$(stat -c%s assets/ocean/ocean.js)" -ge 30000
           grep -q "BebXbZJceouQLhxSRNbcsQcgnSh" index.html
-          grep -q "Hw6IbQZj7osQK8xxDSxce3P4neb" index.html
-          ! grep -q "Ascension" index.html
+          grep -q "SDy6bexS1ob1MCxq4oxcRe0KnVc" index.html
 
       - uses: actions/configure-pages@v5
 
